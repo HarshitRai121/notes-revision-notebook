@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notebook — Quill + Highlight.js</title>
+
+  <!-- Favicon (optional) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+
+  <!-- Quill CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet">
+
+  <!-- Highlight.js CSS (both light & dark; we toggle them in JS) -->
+  <link id="hljs-theme-light" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" rel="stylesheet">
+  <link id="hljs-theme-dark" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" rel="stylesheet" disabled>
+
+  <!-- App CSS -->
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <i class="fa-solid fa-book"></i>
+      <span>Notebook</span>
+    </div>
+
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" title="Toggle Theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button id="newNoteBtn" class="icon-btn" title="New Note">
+        <i class="fa-solid fa-file-circle-plus"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- Sidebar: Notes list + search -->
+    <aside class="sidebar">
+      <div class="search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="searchInput" type="text" placeholder="Search notes..." />
+      </div>
+
+      <ul id="notesList" class="notes-list">
+        <!-- Notes are injected here -->
+      </ul>
+    </aside>
+
+    <!-- Editor panel -->
+    <section class="editor-panel">
+      <div class="title-row">
+        <input id="noteTitle" type="text" placeholder='Note title e.g. DSA Practice Session 11: "Unique Paths"...'>
+        <button id="saveBtn" class="primary-btn">
+          <i class="fa-solid fa-floppy-disk"></i>
+          Save Note
+        </button>
+      </div>
+
+      <!-- Quill toolbar -->
+      <div id="toolbar">
+        <span class="ql-formats">
+          <select class="ql-header">
+            <option value="1"></option>
+            <option value="2"></option>
+            <option selected></option>
+          </select>
+        </span>
+        <span class="ql-formats">
+          <button class="ql-bold"></button>
+          <button class="ql-italic"></button>
+          <button class="ql-underline"></button>
+        </span>
+        <span class="ql-formats">
+          <button class="ql-list" value="ordered"></button>
+          <button class="ql-list" value="bullet"></button>
+        </span>
+        <span class="ql-formats">
+          <!-- Dedicated code-block button -->
+          <button class="ql-code-block"></button>
+        </span>
+        <span class="ql-formats">
+          <button class="ql-clean"></button>
+        </span>
+      </div>
+
+      <!-- Quill editor -->
+      <div id="editor" class="editor"></div>
+    </section>
+
+    <!-- Preview panel (rendered HTML with syntax highlighting) -->
+    <section class="preview-panel">
+      <div class="preview-header">
+        <i class="fa-solid fa-eye"></i>
+        <span>Preview</span>
+      </div>
+      <article id="preview" class="preview-content">
+        <div class="empty-state">
+          <i class="fa-regular fa-note-sticky"></i>
+          <p>Select a note from the left to preview it, or write a new one.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Quill + Highlight.js Notebook • Stored locally in your browser</small>
+  </footer>
+
+  <!-- Highlight.js (must load BEFORE Quill when using Quill's syntax module) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <!-- Quill JS -->
+  <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
+
+  <!-- App JS -->
+  <script src="script.js"></script>
+</body>
+</html>

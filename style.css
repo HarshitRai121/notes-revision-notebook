@@ -1,0 +1,247 @@
+/* =============== */
+/* Base & Theming  */
+/* =============== */
+
+:root {
+  /* Light theme */
+  --bg: #f7f7fb;
+  --surface: #ffffff;
+  --text: #1e1e24;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --brand: #6366f1;
+  --brand-contrast: #fff;
+
+  /* Code blocks (light) */
+  --code-bg: #0b1021;       /* used only when hljs dark is disabled */
+  --code-text: #e8e8e8;
+  --code-border: #1f2937;
+}
+
+:root[data-theme="dark"] {
+  /* Dark theme */
+  --bg: #0b1021;
+  --surface: #0f172a;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --border: #1f2a44;
+  --brand: #818cf8;
+  --brand-contrast: #0b1021;
+
+  /* Code blocks (dark) */
+  --code-bg: #0a0f1e;
+  --code-text: #e5e7eb;
+  --code-border: #1f2937;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* =============== */
+/* Layout          */
+/* =============== */
+
+.app-header, .app-footer {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-footer {
+  border-top: 1px solid var(--border);
+  border-bottom: none;
+  justify-content: center;
+}
+
+.brand {
+  display: flex; gap: 10px; align-items: center;
+  font-weight: 700;
+}
+
+.brand i { color: var(--brand); }
+
+.header-actions {
+  display: flex; gap: 8px; align-items: center;
+}
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.icon-btn:hover { border-color: var(--brand); }
+
+.app-main {
+  display: grid;
+  grid-template-columns: 280px 1fr 1fr;
+  gap: 12px;
+  padding: 12px;
+  height: calc(100vh - 110px);
+}
+
+.sidebar, .editor-panel, .preview-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* important to allow children to scroll */
+}
+
+/* Sidebar */
+.search-wrap {
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+}
+.search-wrap input {
+  width: 100%; border: none; outline: none; background: transparent; color: var(--text);
+}
+.search-wrap i { color: var(--muted); }
+
+.notes-list {
+  list-style: none; margin: 0; padding: 0;
+  overflow: auto;
+}
+.notes-list li {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  cursor: pointer;
+}
+.notes-list li:hover { background: rgba(99, 102, 241, 0.06); }
+.notes-list .note-title {
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.notes-list .note-meta {
+  font-size: 12px; color: var(--muted);
+  white-space: nowrap;
+}
+.delete-btn {
+  border: none; background: transparent; color: #ef4444; cursor: pointer;
+  padding: 6px;
+}
+.delete-btn:hover { transform: scale(1.05); }
+
+/* Editor */
+.editor-panel { padding: 12px; gap: 10px; }
+.title-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px; align-items: center;
+}
+#noteTitle {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--text);
+  border-radius: 10px; outline: none;
+}
+.primary-btn {
+  background: var(--brand); color: var(--brand-contrast);
+  border: none; border-radius: 10px; padding: 10px 14px;
+  cursor: pointer; font-weight: 600;
+}
+.primary-btn:hover { filter: brightness(1.05); }
+
+#toolbar {
+  border: 1px solid var(--border);
+  border-radius: 10px 10px 0 0;
+  background: var(--surface);
+}
+.editor {
+  height: 100%;
+  min-height: 280px;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  overflow: auto;
+}
+
+/* Preview */
+.preview-panel { padding: 0; }
+.preview-header {
+  padding: 10px 12px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.preview-content {
+  padding: 14px;
+  overflow: auto;
+}
+.empty-state {
+  opacity: 0.7; display: grid; place-items: center; gap: 8px; margin-top: 30px;
+}
+
+.preview-content h1, .preview-content h2, .preview-content h3 {
+  margin: 16px 0 8px;
+}
+.preview-content p, .ql-editor p { margin: 8px 0; }
+.preview-content ul, .preview-content ol { padding-left: 20px; }
+
+/* ===================== */
+/* Code block styling    */
+/* ===================== */
+
+/* Quill uses <pre class="ql-syntax"> within editors; the preview will also contain <pre> blocks. */
+.ql-syntax,
+.preview-content pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--code-border);
+  padding: 12px 14px;
+  border-radius: 10px;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* Ensure <code> inside <pre> doesn't double-pad */
+.preview-content pre code {
+  display: block;
+  padding: 0;
+  background: transparent;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .app-main { grid-template-columns: 240px 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .app-main { grid-template-columns: 1fr; height: auto; }
+  .preview-panel { min-height: 40vh; }
+}
+
+/* Tweak Quill colors for dark mode */
+:root[data-theme="dark"] .ql-toolbar, 
+:root[data-theme="dark"] .ql-container {
+  border-color: var(--border);
+  color: var(--text);
+}
+:root[data-theme="dark"] .ql-picker, 
+:root[data-theme="dark"] .ql-stroke { stroke: var(--text); }
+:root[data-theme="dark"] .ql-fill { fill: var(--text); }
+:root[data-theme="dark"] .ql-picker-options {
+  background: var(--surface); border-color: var(--border);
+}
