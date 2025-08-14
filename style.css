@@ -13,7 +13,7 @@
   --brand-contrast: #fff;
 
   /* Code blocks (light) */
-  --code-bg: #0b1021;       /* used only when hljs dark is disabled */
+  --code-bg: #0b1021;
   --code-text: #e8e8e8;
   --code-border: #1f2937;
 }
@@ -102,7 +102,7 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  min-height: 0; /* important to allow children to scroll */
+  min-height: 0;
 }
 
 /* Sidebar */
@@ -203,7 +203,6 @@ body {
 /* Code block styling    */
 /* ===================== */
 
-/* Quill uses <pre class="ql-syntax"> within editors; the preview will also contain <pre> blocks. */
 .ql-syntax,
 .preview-content pre {
   background: var(--code-bg);
@@ -212,12 +211,11 @@ body {
   padding: 12px 14px;
   border-radius: 10px;
   overflow: auto;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 13px;
   line-height: 1.45;
 }
 
-/* Ensure <code> inside <pre> doesn't double-pad */
 .preview-content pre code {
   display: block;
   padding: 0;
@@ -233,7 +231,7 @@ body {
   .preview-panel { min-height: 40vh; }
 }
 
-/* Tweak Quill colors for dark mode */
+/* Dark mode Quill */
 :root[data-theme="dark"] .ql-toolbar, 
 :root[data-theme="dark"] .ql-container {
   border-color: var(--border);
@@ -244,4 +242,47 @@ body {
 :root[data-theme="dark"] .ql-fill { fill: var(--text); }
 :root[data-theme="dark"] .ql-picker-options {
   background: var(--surface); border-color: var(--border);
+}
+
+/* Hide editor */
+.editor-hidden .editor-panel {
+  display: none;
+}
+
+/* Full screen preview */
+.fullscreen-preview .sidebar,
+.fullscreen-preview .editor-panel,
+.fullscreen-preview .app-footer,
+.fullscreen-preview .app-header {
+  display: none;
+}
+.fullscreen-preview .preview-panel {
+  grid-column: 1 / -1;
+  height: 100vh;
+  border-radius: 0;
+}
+
+/* Floating back button */
+#exitFullScreenBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--brand);
+  color: var(--brand-contrast);
+  padding: 12px;
+  border-radius: 50%;
+  border: none;
+  display: none;
+  cursor: pointer;
+  z-index: 1000;
+}
+.fullscreen-preview #exitFullScreenBtn {
+  display: block;
+}
+
+/* Dark mode preview/editor bg */
+:root[data-theme="dark"] .preview-content,
+:root[data-theme="dark"] .ql-editor {
+  background-color: var(--surface);
+  color: var(--text);
 }
