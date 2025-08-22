@@ -31,7 +31,7 @@ A simple, modern Notes Revision App built with HTML, CSS, and JavaScript.  The a
 
 ## 📷 Screenshots
 
-[Screenshot 1: Reading Mode](img.png)
+![Screenshot 1: Reading Mode](img.png)
 
 ## 📌 Usage
 
